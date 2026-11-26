@@ -20,14 +20,40 @@ $(function() {
     $("canvas[id*='barchart']").each( function() {
     // Is it a vertical or horizontal bar chart ?
     const vertical = this.id.substring(0, 8) === 'barchart';
-    new Chart( $(this), {
+    const labels = $(this).data('labels');
+    const valueLabel = this.getAttribute('data-value-label') ?? '# of issues';
+    const specialIndexes = new Set();
+    const colorPattern = this.getAttribute('data-colorcolumns');
+    if (colorPattern) {
+        const re = new RegExp(colorPattern);
+        let i = 0;
+        for (const colLabel of labels) {
+            if (re.test(colLabel)) {
+                specialIndexes.add(i);
+            }
+            i++;
+        }
+    }
+    const chart = new Chart( $(this), {
         type: 'bar',
         data: {
-            labels: $(this).data('labels'),
+            labels,
             datasets: [{
-                label: '# of issues',
                 data: $(this).data('values'),
-                borderWidth: 1
+                backgroundColor: (context) => { console.log(context); return "tomato" }, // ignored. bug?
+                label: valueLabel,
+                borderColor: (context) => {
+                    if (specialIndexes.has(context.index)) { // trick to replace backgroundColor
+                        return "#ff9800";
+                    }
+                    return "#e5e5e500";
+                },
+                borderWidth: (context) => {
+                    if (specialIndexes.has(context.index)) {
+                        return 3;
+                    }
+                    return 1;
+                },
             }]
         },
         options: {

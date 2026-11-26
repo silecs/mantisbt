@@ -554,7 +554,7 @@ function create_cumulative_bydate( array $p_filter = [] ) {
 
 /**
  * @param array $p_filter Filter array.
- * @return array with key being username and value being # of issues fixed.
+ * @return array<string, float> Text of month => time in hours
  */
 function create_time_summary( array $p_filter = null ) {
 	$t_project_id = helper_get_current_project();
@@ -577,7 +577,7 @@ function create_time_summary( array $p_filter = null ) {
 		if ($oldest === '') {
 			$oldest = $t_row['yearmonth'];
 		}
-		$durations[$t_row['yearmonth']] = (int)$t_row['minutes'];
+		$durations[$t_row['yearmonth']] = sprintf("%.1f", $t_row['minutes'] / 60);
 	}
 	if (!$durations) {
 		return [];
@@ -587,9 +587,17 @@ function create_time_summary( array $p_filter = null ) {
 	$now = time();
 	$current = DateTime::createFromFormat('Y-m-d H:i', "{$oldest}-01 12:00");
 	$month = new DateInterval("P1M");
+	$byYear = [];
 	while ($current->getTimestamp() < $now) {
 		$strMonth = $current->format('Y-m');
 		$metrics[$strMonth] = $durations[$strMonth] ?? 0;
+
+		$byYear[] += $durations[$strMonth] ?? 0;
+		if (str_ends_with($strMonth, "-12")) {
+			$metrics[substr($strMonth, 0, 4) . " (moyenne)"] = sprintf("%.1f", array_sum($byYear) / count($byYear));
+			$byYear = [];
+		}
+
 		$current->add($month);
 	}
 
@@ -603,7 +611,8 @@ function graph_bymonth( array $p_metrics ) {
 	$t_json_labels = json_encode( array_keys( $p_metrics ) );
 	$t_json_values = json_encode( array_values( $p_metrics ) );
 ?>
-	<canvas id="barchart-minutes-by-month" class="by-month"
+	<canvas id="barchart-hours-by-month" class="by-month"
+		data-value-label="Heures" data-colorcolumns="^[0-9]{4} "
 		width="1000" height="400"
 		data-labels="<?= htmlspecialchars( $t_json_labels, ENT_QUOTES ) ?>"
 		data-values="<?= htmlspecialchars( $t_json_values, ENT_QUOTES ) ?>">
