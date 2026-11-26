@@ -2,7 +2,7 @@
 /** MantisBT - a php based bugtracking system
  *
  * Copyright (C) 2000 - 2002  Kenzaburo Ito - kenito@300baud.org
- * Copyright (C) 2002 - 2016  MantisBT Team - mantisbt-dev@lists.sourceforge.net
+ * Copyright (C) 2002 - 2026  MantisBT Team - mantisbt-dev@lists.sourceforge.net
  *
  * MantisBT is free software: you can redistribute it and/or modify
  * it under the terms of the GNU General Public License as published by
@@ -39,6 +39,7 @@
  * @file
  *
  * @author Dolmen
+ * @author Dregad
  * @author Gomoko
  * @author IAlex
  * @author Mahabarata
@@ -56,12 +57,12 @@ $s_plugin_format_process_text = 'Traitement du texte';
 $s_plugin_format_process_text_warning_notice = 'Ne désactivez pas sans savoir ce que vous faites. Dans l\'état désactivé, des attaques de type « cross-site scripting » (XSS) sont possibles.';
 $s_plugin_format_process_urls = 'Traitement des URL';
 $s_plugin_format_process_buglinks = 'Liens internes de MantisBT (tickets et notes sur tickets)';
-$s_plugin_format_process_buglinks_info = 'Votre configuration définit la balise <em>Issue</em> comme « %s » et <em>Issue Note</em> comme « %s »';
+$s_plugin_format_process_buglinks_info = 'Votre configuration définit la balise <em>Issue</em> comme « %1$s » et <em>Issue Note</em> comme « %2$s »';
 $s_plugin_format_process_markdown = 'Traitement Markdown';
 $s_plugin_format_process_markdown_info = 'Mise en forme prenant en charge Markdown, la syntaxe de formatage du texte qui permet que celui-ci puisse être converti en HTML.';
 $s_plugin_format_enabled = 'Activé';
 $s_plugin_format_disabled = 'Désactivé';
-$s_plugin_format_syntax_highlighting = 'Mise enévidence des blocs de code par synthax.';
+$s_plugin_format_syntax_highlighting = 'Mise en évidence des blocs de code.';
 $s_plugin_format_syntax_highlighting_info = 'L\'illustration de syntaxe ne fonctionne que si le "processage de marquage" est actif.';
 $s_plugin_format_syntax_highlighting_theme = 'Thème des blocs de code';
 $s_plugin_format_syntax_highlighting_plugins = 'Options du bloc de code';
@@ -84,5 +85,5 @@ $s_plugin_format_syntax_highlighting_plugin_diff_highlight_name = 'Etendre la mi
 $s_plugin_format_syntax_highlighting_plugin_diff_highlight_desc = 'Colore l\'arrière-plan d\'une ligne plutôt que du texte et en plus de "diff", une coloration spécifique du langage est possible (par exemple "diff-javascript").';
 $s_plugin_format_syntax_highlighting_plugin_inline_color_name = 'Visualiser les couleurs CSS';
 $s_plugin_format_syntax_highlighting_plugin_inline_color_desc = 'Montrer un petit carré devant la définition de chaque couleur (e.g. before "#000").';
-$s_plugin_format_syntax_highlighting_plugin_previewers_name = 'Previsualisation de certaines definitionsCSS.';
+$s_plugin_format_syntax_highlighting_plugin_previewers_name = 'Prévisualisation de certaines definitions CSS.';
 $s_plugin_format_syntax_highlighting_plugin_previewers_desc = 'Un prévisualisateur apparaîtra sur la souris sur les définitions "angle", "color", "gradient", "allégement" ou "temps".';

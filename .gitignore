@@ -11,6 +11,7 @@ docbook/*/tmp
 
 # Local docbook from release tarballs
 doc/en-US
+doc/phpdoc
 
 # Untracked plugins
 plugins/*
@@ -47,7 +48,9 @@ library/disposable
 library/parsedown
 library/phpmailer
 library/securimage
-api/rest/swagger
+api/rest/swagger/
+api/rest/generated/
+/**/node_modules/
 
 # Composer
 /vendor/
