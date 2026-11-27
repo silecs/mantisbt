@@ -117,9 +117,9 @@ function dropzone_print() {
 	?>
 	<input type="hidden" name="max_file_size" value="<?php echo file_get_max_file_size() ?>">
 	<div class="dropzone center" <?php dropzone_print_form_data() ?>>
-		<?php print_icon( 'fa-cloud-upload', 'upload-icon ace-icon blue fa-3x' ) ?>
+		<?php print_icon( 'fa-cloud-upload', 'upload-icon ace-icon blue fa-2x' ) ?>
 		<br>
-		<span class="bigger-150 grey"><?php echo string_html_specialchars( lang_get( 'dropzone_default_message' ) ) ?></span>
+		<span class="grey"><?php echo string_html_specialchars( lang_get( 'dropzone_default_message' ) ) ?></span>
 		<div id="dropzone-previews-box" class="dropzone-previews dz-max-files-reached"></div>
 	</div>
 	<div class="fallback">
